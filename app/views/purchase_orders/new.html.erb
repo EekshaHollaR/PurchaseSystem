@@ -1,0 +1,47 @@
+<div style="font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <h1>Create Purchase Order</h1>
+  
+  <% if @suggestion_message %>
+    <div style="color: black; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+      <strong>Suggestion:</strong> <%= @suggestion_message %>
+    </div>
+  <% end %>
+
+  <%= form_with model: @purchase_order, local: true do |form| %>
+    <% if @purchase_order.errors.any? %>
+      <div style="color: red; margin-bottom: 20px;">
+        <h2><%= pluralize(@purchase_order.errors.count, "error") %> prohibited this order from being saved:</h2>
+        <ul>
+          <% @purchase_order.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div style="margin-bottom: 15px;">
+      <%= form.label :product_name, style: "display: block; margin-bottom: 5px; font-weight: bold;" %>
+      <%= form.text_field :product_name, style: "width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" %>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <%= form.label :vendor_name, style: "display: block; margin-bottom: 5px; font-weight: bold;" %>
+      <%= form.text_field :vendor_name, style: "width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" %>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <%= form.label :quantity, style: "display: block; margin-bottom: 5px; font-weight: bold;" %>
+      <%= form.number_field :quantity, style: "width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" %>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <%= form.label :expected_delivery_date, style: "display: block; margin-bottom: 5px; font-weight: bold;" %>
+      <%= form.date_field :expected_delivery_date, style: "width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" %>
+    </div>
+
+    <div>
+      <%= form.submit "Create Order", style: " color: black; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;" %>
+      <%= link_to "Cancel", root_path, style: "margin-left: 10px; color: #666; text-decoration: none;" %>
+    </div>
+  <% end %>
+</div>
